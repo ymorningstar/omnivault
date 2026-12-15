@@ -37,7 +37,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "v0.2.0-beta.1" \
-            omnivault-windows-amd64.zip omnivault-ui.zip \
-            --title "omnivault v0.2.0-beta.1" \
-            --notes "Encrypted multi-backend storage hub. Includes Windows binary, PWA UI, SQLite index, Argon2id/XChaCha20 vault, Reed-Solomon shards, HTTP 206 streaming, WebDAV gateway."
+          gh release create "v0.2.0-beta.3" omnivault-windows-amd64.zip omnivault-ui.zip --title "omnivault v0.2.0-beta.3" --notes "Encrypted multi-backend storage hub: Windows binary, PWA UI, SQLite index, Argon2id/XChaCha20 vault, Reed-Solomon shards, HTTP 206 streaming, WebDAV gateway."
