@@ -1,0 +1,10 @@
+omnivault.exe
+data/
+sample.mp4
+web/node_modules/
+web/dist/
+reports/
+*.db
+*.db-wal
+*.db-shm
+.env
