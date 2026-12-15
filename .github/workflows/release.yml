@@ -19,8 +19,10 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - name: Build Windows binary
-        run: |
-          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o omnivault-windows-amd64.exe ./cmd/omnivault
+        env:
+          GOOS: windows
+          GOARCH: amd64
+        run: go build -trimpath -ldflags="-s -w" -o omnivault-windows-amd64.exe ./cmd/omnivault
       - name: Build PWA
         run: |
           cd web
