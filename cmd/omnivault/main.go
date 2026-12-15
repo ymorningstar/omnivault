@@ -55,7 +55,9 @@ func main() {
 		}
 	}
 	if pin == "" {
-		pin = fmt.Sprintf("%06d", 100000+rand.Intn(900000))
+		var rawPin [4]byte
+		_, _ = rand.Read(rawPin[:])
+		pin = fmt.Sprintf("%06d", 100000+int(uint32(rawPin[0])<<24|uint32(rawPin[1])<<16|uint32(rawPin[2])<<8|uint32(rawPin[3]))%900000)
 		state := map[string]string{"pin": pin}
 		raw, _ := json.MarshalIndent(state, "", "  ")
 		_ = os.MkdirAll(filepath.Dir(firstRunPath), 0o750)
@@ -93,10 +95,20 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	app := &server.Server{Service: service, PIN: pin, Secret: os.Getenv("OMNIVAULT_SECRET"), UI: *ui}
-	if app.Secret == "" {
-		app.Secret = "change-me-local-secret"
+	secretPath := filepath.Join(filepath.Dir(*indexPath), "session.secret")
+	secret := os.Getenv("OMNIVAULT_SECRET")
+	if secret == "" {
+		if saved, err := os.ReadFile(secretPath); err == nil && len(strings.TrimSpace(string(saved))) >= 32 {
+			secret = strings.TrimSpace(string(saved))
+		} else {
+			buf := make([]byte, 32)
+			_, _ = rand.Read(buf)
+			secret = hex.EncodeToString(buf)
+			_ = os.MkdirAll(filepath.Dir(secretPath), 0o750)
+			_ = os.WriteFile(secretPath, []byte(secret), 0o600)
+		}
 	}
+	app := &server.Server{Service: service, PIN: pin, Secret: secret, UI: *ui}
 	fmt.Printf("omnivault %s on :%d · %d backends · data %s\n", "0.1.0", *port, len(drivers), filepath.Clean(*data))
 	log.Fatal(http.ListenAndServe(fmt.Sprintf("0.0.0.0:%d", *port), app.Handler()))
 }
