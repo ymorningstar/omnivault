@@ -41,6 +41,10 @@ flowchart LR
 - **Backends:** local directory, any S3-compatible endpoint (R2, B2, MinIO), and WebDAV, distributed round-robin. A JSON config lists them; health is exposed over `/api/health`.
 - **PWA:** installable manifest + service worker, file explorer, inline video/image/PDF preview, upload, PIN unlock, EN/AR RTL.
 
+## Windows download
+
+**[Download the Windows binary + PWA](https://github.com/ymorningstar/omnivault/releases/latest)** (`omnivault-windows-amd64.zip`, `omnivault-ui.zip`). This is a portable server binary, not yet an MSI/tray installer.
+
 ## Quickstart
 
 ```bash
