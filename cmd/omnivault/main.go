@@ -1,6 +1,8 @@
 package main
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -8,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/studio-b12/gowebdav"
 	"github.com/ymorningstar/omnivault/internal/server"
@@ -40,6 +43,25 @@ func main() {
 		log.Fatal("OMNIVAULT_PASSPHRASE is required")
 	}
 	pin := os.Getenv("OMNIVAULT_PIN")
+	firstRunPath := filepath.Join(filepath.Dir(*indexPath), "first-run.json")
+	if pin == "" {
+		if saved, err := os.ReadFile(firstRunPath); err == nil {
+			var state struct {
+				PIN string `json:"pin"`
+			}
+			if json.Unmarshal(saved, &state) == nil && state.PIN != "" {
+				pin = state.PIN
+			}
+		}
+	}
+	if pin == "" {
+		pin = fmt.Sprintf("%06d", 100000+rand.Intn(900000))
+		state := map[string]string{"pin": pin}
+		raw, _ := json.MarshalIndent(state, "", "  ")
+		_ = os.MkdirAll(filepath.Dir(firstRunPath), 0o750)
+		_ = os.WriteFile(firstRunPath, raw, 0o600)
+		log.Printf("FIRST RUN: generated vault PIN %s (saved to %s). Change it in your environment/config.", pin, firstRunPath)
+	}
 	drivers := []storage.Driver{storage.Local{Root: *data}}
 	if *configPath != "" {
 		raw, err := os.ReadFile(*configPath)
