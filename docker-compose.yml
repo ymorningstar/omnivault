@@ -1,0 +1,10 @@
+services:
+  omnivault:
+    build: .
+    ports: ["8088:8088"]
+    environment:
+      OMNIVAULT_PASSPHRASE: ${OMNIVAULT_PASSPHRASE:?set a vault passphrase}
+      OMNIVAULT_PIN: ${OMNIVAULT_PIN:?set a private PIN}
+      OMNIVAULT_SECRET: ${OMNIVAULT_SECRET:?set a session secret}
+    volumes: ["omnivault-data:/app/data"]
+volumes: { omnivault-data: {} }
