@@ -43,7 +43,7 @@ flowchart LR
 
 ## Windows download
 
-**[Download the Windows binary + PWA](https://github.com/ymorningstar/omnivault/releases/latest)** (`omnivault-windows-amd64.zip`, `omnivault-ui.zip`). This is a portable server binary, not yet an MSI/tray installer.
+**[Download the OmniVault Windows installer](https://github.com/ymorningstar/omnivault/releases/latest)** (`OmniVault-Setup.exe`). It installs a Start-menu/desktop shortcut, asks for a vault passphrase on first run and protects it with Windows DPAPI, starts the Go server, shows the generated PIN, and opens the PWA. Uninstall is included; no tray icon yet.
 
 ## Quickstart
 
@@ -99,7 +99,7 @@ The server test uploads a 10,000-byte file, reads it fully, requests `bytes=100-
 - **WebDAV is read-only.** Writes use the REST API. This is deliberate but not full WebDAV semantics.
 - **Shard repair is verifiable but not scheduled.** `Service.Repair` reads every shard set; there is no background health monitor yet.
 - **The PIN is a UI gate, not a second encryption layer.** The vault passphrase is the cryptographic boundary. Set a strong `OMNIVAULT_PIN` and `OMNIVAULT_SECRET`; the code does not ship a production default (the `2468` above is only the demo command).
-- **No native Windows tray/installer yet.** It runs as a Go binary plus PWA; a desktop wrapper is roadmap.
+- **No tray icon.** The NSIS installer and launcher are real, but the running server has no system-tray controls yet; stop it from Task Manager.
 - **Shard placement is round-robin, not latency-aware.** Mirroring is synchronous; a slow backend slows upload.
 
 ## License

@@ -8,3 +8,8 @@ reports/
 *.db-wal
 *.db-shm
 .env
+
+packaging/omnivault.exe
+packaging/web/
+packaging/OmniVault-Setup.exe
+packaging/SHA256SUMS.txt
